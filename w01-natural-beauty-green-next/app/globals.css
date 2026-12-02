@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+ :root {--background:45 40% 96%;--foreground:153 35% 14%;--card:45 42% 98%;--card-foreground:153 35% 14%;--primary:153 43% 22%;--primary-foreground:45 45% 98%;--secondary:100 20% 87%;--secondary-foreground:153 35% 16%;--muted:95 15% 91%;--muted-foreground:150 11% 35%;--accent:42 42% 88%;--accent-foreground:153 35% 16%;--border:100 14% 81%;--input:100 14% 81%;--ring:153 40% 34%;--radius:1rem;}
+ * { @apply border-border; }
+ body { @apply bg-background text-foreground font-sans antialiased; }
+ h1,h2,h3 {text-wrap:balance;}
+ html {scroll-behavior:smooth;}
+ a:focus-visible,button:focus-visible,summary:focus-visible {outline:2px solid hsl(var(--ring));outline-offset:4px;}
+ ::selection {background:#dbe3d3;color:#173c2b;}
+ @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*,*::before,*::after{animation:none!important;transition:none!important;}}
+}
+@layer components {
+ .shell {@apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-14;}
+ .section-space {@apply py-16 md:py-24;}
+ .eyebrow {@apply text-[11px] font-bold uppercase tracking-[.23em] text-primary;}
+ .display-title {@apply font-display text-4xl leading-[1.04] tracking-[-.045em] sm:text-5xl lg:text-6xl;}
+ .body-copy {@apply text-[15px] leading-[1.85] text-muted-foreground md:text-base;}
+ .image-wash {background:radial-gradient(ellipse at 30% 15%,#f9f5e8 0%,#e3e9d9 58%,#c1d0ba 100%);}
+}

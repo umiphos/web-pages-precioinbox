@@ -1,0 +1,4 @@
+import {PageIntro,ServiceRow,ContactBand} from '@/components/content';
+import {services} from '@/lib/site';
+export const metadata={title:'Servicios profesionales'};
+export default function Page(){return <><PageIntro label="Susana Tavira / Servicios" title="Experiencia en diferentes ámbitos." description="Además de Natural Beauty Green, Susana Tavira desarrolla actividades profesionales en derecho, publicidad, redes sociales y medios."/><section className="shell section-space"><p className="eyebrow mb-6">Áreas de actividad</p>{services.map(s=><ServiceRow key={s.id} service={s}/>)}<p className="mt-8 max-w-2xl text-sm leading-relaxed text-muted-foreground">Las especialidades, alcance, credenciales y modalidades de contratación se confirmarán directamente con la profesional. La información de esta página es descriptiva.</p></section><ContactBand title="Hablemos de tu proyecto." description="Consulta el servicio que necesitas y las modalidades de atención."/></>;}

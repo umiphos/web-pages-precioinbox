@@ -1,0 +1,7 @@
+import {MapPin,MessageCircle,Phone} from 'lucide-react';
+import {PageIntro} from '@/components/content';
+import {ContactForm} from '@/components/contact-form';
+import {Button} from '@/components/ui/button';
+import {site,whatsapp} from '@/lib/site';
+export const metadata={title:'Contacto'};
+export default function Page(){return <><PageIntro label="Contacto / Colima" title="Estamos a un mensaje de distancia." description="Elige el servicio o producto que te interesa. Consulta directamente precios, disponibilidad y condiciones de atención."/><section className="shell grid gap-10 py-16 md:grid-cols-[.85fr_1.15fr] md:py-24"><div className="flex flex-col justify-between rounded-[2rem] bg-forest p-8 text-cream md:p-10"><div><p className="text-xs uppercase tracking-widest text-sage">Atención directa</p><h2 className="mt-5 font-display text-4xl">Susana Tavira</h2><div className="mt-8 space-y-5 text-sm"><a className="flex items-center gap-3 hover:underline" href={`tel:+${site.whatsapp}`}><Phone className="size-5"/>{site.phone}</a><p className="flex items-center gap-3"><MapPin className="size-5"/>{site.location}</p></div><Button asChild variant="light" className="mt-8"><a href={whatsapp()}><MessageCircle/> WhatsApp directo</a></Button></div><p className="mt-10 text-xs leading-relaxed text-sage">Dirección exacta y horarios por confirmar con la marca.</p></div><div className="rounded-[2rem] border bg-card p-7 md:p-10"><h2 className="mb-6 font-display text-3xl">Prepara tu mensaje.</h2><ContactForm/></div></section></>;}

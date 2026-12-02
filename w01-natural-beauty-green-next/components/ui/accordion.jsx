@@ -1,0 +1,10 @@
+'use client';
+import * as React from 'react';
+import * as AccordionPrimitive from '@radix-ui/react-accordion';
+import {ChevronDown} from 'lucide-react';
+import {cn} from '@/lib/utils';
+const Accordion=AccordionPrimitive.Root;
+const AccordionItem=React.forwardRef(function AccordionItem({className,...props},ref){return <AccordionPrimitive.Item ref={ref} className={cn('border-b',className)} {...props}/>;});
+const AccordionTrigger=React.forwardRef(function AccordionTrigger({className,children,...props},ref){return <AccordionPrimitive.Header className="flex"><AccordionPrimitive.Trigger ref={ref} className={cn('flex flex-1 items-center justify-between gap-4 py-5 text-left font-semibold hover:underline focus-visible:ring-2 focus-visible:ring-ring [&[data-state=open]>svg]:rotate-180',className)} {...props}>{children}<ChevronDown className="size-4 shrink-0 transition-transform"/></AccordionPrimitive.Trigger></AccordionPrimitive.Header>;});
+const AccordionContent=React.forwardRef(function AccordionContent({className,children,...props},ref){return <AccordionPrimitive.Content ref={ref} className="overflow-hidden text-sm" {...props}><div className={cn('pb-5 leading-relaxed text-muted-foreground',className)}>{children}</div></AccordionPrimitive.Content>;});
+export {Accordion,AccordionItem,AccordionTrigger,AccordionContent};
